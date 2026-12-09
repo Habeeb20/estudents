@@ -7,6 +7,7 @@ import Logo from '../ui/Logo.jsx';
 const links = [
   { to: '/jobs', label: 'Student jobs' },
   { to: '/accommodation', label: 'Accommodation' },
+  { to: '/loans', label: 'Loans' },
   { to: { pathname: '/', hash: '#how-it-works' }, label: 'How it works' },
   { to: { pathname: '/', hash: '#benefits' }, label: 'Benefits' },
 ];

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import * as profile from '../controllers/profile.controller.js';
 import { protect } from '../middleware/auth.js';
-import { uploadSingle } from '../middleware/upload.js';
+
 import { validate } from '../middleware/validate.js';
 import { changePasswordSchema, updateProfileSchema } from '../validators/schemas.js';
 

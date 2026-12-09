@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BadgePercent, CheckCircle2, CreditCard, GraduationCap, LayoutDashboard, LogOut, Menu, ScanFace, User, X } from 'lucide-react';
+import { BadgePercent, Banknote, CheckCircle2, CreditCard, GraduationCap, LayoutDashboard, LogOut, Menu, ScanFace, User, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import StudentDeals from '../components/student-shop/StudentDeals.jsx';
 // with the other imports
@@ -14,12 +14,14 @@ import Overview from './Overview.jsx';
 import Profile from './Profile.jsx';
 import Liveness from './Liveness.jsx';
 import IdCard from './IdCard.jsx';
+import Loans from './Loan.jsx';
 
 // Tabs render as <ActiveView goTo={goTo} />, so this wrapper supplies the dashboard variant.
 const StudentDealsTab = () => <StudentDeals variant="dashboard" />;
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, component: Overview },
+  { id: 'loans', label: 'Loans', icon: Banknote, component: Loans },
   { id: 'profile', label: 'Profile', icon: User, component: Profile },
   { id: 'liveness', label: 'Face verification', icon: ScanFace, component: Liveness },
   { id: 'id-card', label: 'ID card', icon: CreditCard, component: IdCard },

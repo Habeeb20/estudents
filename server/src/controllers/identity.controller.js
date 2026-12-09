@@ -116,6 +116,7 @@ function toApiError(err) {
   }
   if (err.code === 'TOO_MANY_ATTEMPTS') return new ApiError(429, 'Too many requests. Please wait a minute and try again.');
   if (err.code === 'CONNECTION_ERROR' || err.code === 'INVALID_RESPONSE' || err.status >= 500) {
+    console.log('[verifyng] service problem:', err.code, err.message);
     return new ApiError(502, 'The ID database couldn’t be reached right now. You haven’t been charged. Please try again shortly.');
   }
   return null;

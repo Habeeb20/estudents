@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import axios from 'axios';
 import { env } from '../config/env.js';
 import ApiError from '../utils/ApiError.js';
+  const PAYSTACK_URL = 'https://api.paystack.co';
 
 const client = axios.create({
   baseURL: 'https://api.paystack.co',

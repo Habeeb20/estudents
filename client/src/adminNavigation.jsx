@@ -9,7 +9,7 @@ const AdminPayments = lazy(() => import('./pages/admin/AdminPayments.jsx'));
 const AdminUserDetail = lazy(() => import('./pages/admin/AdminUserDetail.jsx'));
 const AdminUsers = lazy(() => import('./pages/admin/AdminUsers.jsx'));
 const AdminVerifications = lazy(() => import('./pages/admin/AdminVerifications.jsx'));
-
+const AdminLoans = lazy(() => import('./pages/admin/AdminLoan.jsx'));
 /** Admin sidebar. Every entry imports the component it renders; App.jsx builds the routes from this list. */
 export const adminNavItems = [
   { path: '/admin', label: 'Overview', icon: LayoutDashboard, component: AdminOverview, end: true },
@@ -19,6 +19,7 @@ export const adminNavItems = [
   { path: '/admin/verifications', label: 'Face checks', icon: ScanFace, component: AdminVerifications },
   { path: '/admin/agents', label: 'Agents', icon: Handshake, component: AdminAgents },
   { path: '/admin/audit', label: 'Audit log', icon: ScrollText, component: AdminAudit },
+  { path: '/admin/loans', label: 'Loans', icon: Banknote, component: AdminLoans },
 ];
 
 /** Pages reached by clicking a row, not from the sidebar. */
@@ -26,3 +27,6 @@ export const adminDetailRoutes = [
   { path: '/admin/users/:id', component: AdminUserDetail },
   { path: '/admin/agents/:id', component: AdminAgentDetail },
 ];
+
+
+

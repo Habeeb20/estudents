@@ -11,6 +11,7 @@ import uploadRoutes from './upload.routes.js';
 import shopRoutes from './shop.routes.js';
 import accommodationRoutes from './accommodation.routes.js';
 import identityRoutes from './identity.routes.js';
+import { loanRouter, loanAdminRouter } from './loan.routes.js';
 const router = Router();
 
 router.get('/health', (_req, res) => res.json({ success: true, message: 'API is healthy' }));
@@ -26,5 +27,8 @@ router.use('/accommodation', accommodationRoutes); // accommodation routes are n
 router.use('/agent', agentRoutes);
 router.use('/admin', adminRoutes);
 router.use('/identity', identityRoutes);
+
+router.use('/loans', loanRouter);
+router.use('/admin/loans', loanAdminRouter);
 export default router;
 

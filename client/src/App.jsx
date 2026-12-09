@@ -153,6 +153,7 @@ import PaymentCallback from './pages/PaymentCallback.jsx';
 import Register from './pages/Register.jsx';
 import ResetPassword from './pages/ResetPassword.jsx';
 import VerifyEmail from './pages/VerifyEmail.jsx';
+import LoansLanding from './pages/LoanLanding.jsx';
 
 const adminMore = [{ to: '/dashboard', label: 'Student view', icon: GraduationCap }, { to: '/', label: 'Website', icon: Globe }];
 const agentMore = [{ to: '/dashboard', label: 'Student dashboard', icon: GraduationCap }, { to: '/', label: 'Website', icon: Globe }];
@@ -175,6 +176,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/accommodation" element={<Accommodation />} />
           <Route path="/accommodation/:slug" element={<AccommodationDetails />} />
+  
+
+<Route path="/loans" element={<LoansLanding />} />
         </Route>
         <Route path="/r/:code" element={<ReferralRedirect />} />
 
