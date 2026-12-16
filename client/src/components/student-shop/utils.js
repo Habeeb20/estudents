@@ -57,3 +57,14 @@ export function toDeal(product) {
     seller: sellerName,
   };
 }
+
+
+
+
+
+export const storeLocation = (store) => {
+  if (!store) return '';
+  const parts = [store.businessAddress, store.market, store.lga, store.state].filter(Boolean);
+  // drop duplicates, case-insensitive
+  return parts.filter((p, i) => parts.findIndex((q) => q.toLowerCase() === p.toLowerCase()) === i).join(', ');
+};

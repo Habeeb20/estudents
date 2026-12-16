@@ -1,6 +1,56 @@
 import ApiError from '../utils/ApiError.js';
+import axios from 'axios';
+import crypto from "crypto"
+
+
+
 
 const BASE = (process.env.ESTORES_API_URL || 'https://api.estores.ng').replace(/\/$/, '');
+
+export const estoresCheckout = async (payload) => {
+  const timestamp = Date.now().toString();
+  const signature = crypto
+    .createHmac("sha256", process.env.ESTORES_PARTNER_SECRET)
+    .update(`${timestamp}.${JSON.stringify(payload)}`)
+    .digest("hex");
+
+  const { data } = await axios.post(
+    `${BASE}/api/orders/partner-checkout`,
+   
+    payload,
+    {
+      headers: {
+        "x-partner-key": process.env.ESTORES_PARTNER_KEY,
+        "x-timestamp": timestamp,
+        "x-signature": signature,
+      },
+    }
+  );
+  return data;
+};
+
+
+export const estoresVerify = async (reference) => {
+  const payload = {};
+  const timestamp = Date.now().toString();
+  const signature = crypto
+    .createHmac("sha256", process.env.ESTORES_PARTNER_SECRET)
+    .update(`${timestamp}.${JSON.stringify(payload)}`)
+    .digest("hex");
+
+  const { data } = await axios.get(
+    `${BASE}/api/orders/partner/verify-payment/${encodeURIComponent(reference)}`,
+    payload,
+    {
+      headers: {
+        "x-partner-key": process.env.ESTORES_PARTNER_KEY,
+        "x-timestamp": timestamp,
+        "x-signature": signature,
+      },
+    }
+  );
+  return data;
+};
 
 async function request(path, { method = 'GET', body } = {}) {
   let response;
@@ -28,6 +78,12 @@ async function request(path, { method = 'GET', body } = {}) {
   return json;
 }
 
-export const estoresCheckout = (payload) => request('/api/orders/checkout', { method: 'POST', body: payload });
-export const estoresVerify = (reference) => request('/api/orders/checkout/verify', { method: 'POST', body: { reference } });
+
+
 export const estoresStatus = (reference) => request(`/api/orders/checkout/status/${encodeURIComponent(reference)}`);
+
+
+
+
+
+

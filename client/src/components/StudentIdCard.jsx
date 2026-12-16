@@ -44,8 +44,8 @@ export default function StudentIdCard({ data, preview = false }) {
 
             {/* photo */}
             <div className="absolute left-[5cqw] top-[15cqw] aspect-[3/4] w-[25cqw] overflow-hidden rounded-[2.4cqw] bg-white/10 ring-[0.5cqw] ring-accent-400">
-              { data.profilePicture ? (
-                <img src={data.profilePicture} alt={`${data.fullName} verified portrait`} className="size-full object-cover" />
+              { data?.profilePicture ? (
+                <img src={data?.profilePicture} alt={`${data.fullName} verified portrait`} className="size-full object-cover" />
               ) : (
                 <div className="grid size-full place-items-center text-white/50"><UserRound className="size-[12cqw]" /></div>
               )}
