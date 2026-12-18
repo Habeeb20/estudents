@@ -23,6 +23,7 @@ router.use('/card', cardRoutes);
 router.use('/uploads', uploadRoutes);
 router.use('/jobs', jobRoutes);
 router.use('/student-shop', shopRoutes)
+router.use('/student-orders', shopRoutes)
 router.use('/accommodation', accommodationRoutes); // accommodation routes are now part of job routes
 router.use('/agent', agentRoutes);
 router.use('/admin', adminRoutes);

@@ -1,5 +1,6 @@
 import { lazy } from 'react';
-import { Banknote, CreditCard, Handshake, LayoutDashboard, ScanFace, ScrollText, Users } from 'lucide-react';
+import { Banknote, CreditCard, Handshake, LayoutDashboard, ListOrderedIcon, ScanFace, ScrollText, Users } from 'lucide-react';
+import AdminStudentOrders from './pages/admin/AdminStudentOrders.jsx';
 const AdminAgentDetail = lazy(() => import('./pages/admin/AdminAgentDetail.jsx'));
 const AdminAgents = lazy(() => import('./pages/admin/AdminAgents.jsx'));
 const AdminAudit = lazy(() => import('./pages/admin/AdminAudit.jsx'));
@@ -20,6 +21,7 @@ export const adminNavItems = [
   { path: '/admin/agents', label: 'Agents', icon: Handshake, component: AdminAgents },
   { path: '/admin/audit', label: 'Audit log', icon: ScrollText, component: AdminAudit },
   { path: '/admin/loans', label: 'Loans', icon: Banknote, component: AdminLoans },
+  { path: '/admin/orders', label: 'student orders', icon: ListOrderedIcon, component: AdminStudentOrders },
 ];
 
 /** Pages reached by clicking a row, not from the sidebar. */

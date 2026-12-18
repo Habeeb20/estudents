@@ -84,7 +84,7 @@ if (missing.length) {
 }
 
 const num = (value, fallback) => (value !== undefined && value !== '' ? Number(value) : fallback);
-const clientUrls = (process.env.CLIENT_URL ?? 'http://localhost:5173')
+const clientUrls = (process.env.CLIENT_URL ?? 'http://localhost:5174')
   .split(',')
   .map((url) => url.trim())
   .filter(Boolean);

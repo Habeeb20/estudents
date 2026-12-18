@@ -15,6 +15,7 @@ import Profile from './Profile.jsx';
 import Liveness from './Liveness.jsx';
 import IdCard from './IdCard.jsx';
 import Loans from './Loan.jsx';
+import MyOrders from '../components/student-shop/MyOrders.jsx';
 
 // Tabs render as <ActiveView goTo={goTo} />, so this wrapper supplies the dashboard variant.
 const StudentDealsTab = () => <StudentDeals variant="dashboard" />;
@@ -26,6 +27,7 @@ const TABS = [
   { id: 'liveness', label: 'Face verification', icon: ScanFace, component: Liveness },
   { id: 'id-card', label: 'ID card', icon: CreditCard, component: IdCard },
   { id: 'student-deals', label: 'Student deals', icon: BadgePercent, component: StudentDealsTab },
+  { id: 'my-orders', label: 'My Orders', icon: BadgePercent, component: MyOrders },
 { id: 'identity', label: 'Identity', icon: Fingerprint, component: IdentityVerification },
 ];
 
